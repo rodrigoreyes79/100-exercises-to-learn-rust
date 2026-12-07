@@ -2,7 +2,17 @@
 //   When the description is invalid, instead, it should use a default description:
 //   "Description not provided".
 fn easy_ticket(title: String, description: String, status: Status) -> Ticket {
-    todo!()
+    let t = Ticket::new(title.clone(), description.clone(), status.clone());
+    match t {
+        Result::Ok(ticket) => ticket,
+        Result::Err(err) => {
+            if err.contains("Description") {
+                return Ticket::new(title, "Description not provided".into(), status).unwrap();
+            } else {
+                panic!("{err}");
+            }
+        }
+    }
 }
 
 #[derive(Debug, PartialEq, Clone)]
